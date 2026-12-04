@@ -15,7 +15,7 @@ on:
   workflow_call:
     inputs:
       node-version:
-        description: Node version; default reads .node-version / .nvmrc, else 24
+        description: Node version; default reads .node-version / .nvmrc, else 26
         type: string
         default: ''
       base:
@@ -57,7 +57,7 @@ jobs:
           node="$NODE_INPUT"
           [ -z "$node" ] && [ -f .node-version ] && node=$(tr -d ' \nv' < .node-version)
           [ -z "$node" ] && [ -f .nvmrc ] && node=$(tr -d ' \nv' < .nvmrc)
-          echo "node=${node:-24}" >> "$GITHUB_OUTPUT"
+          echo "node=${node:-26}" >> "$GITHUB_OUTPUT"
           if   [ -f pnpm-lock.yaml ]; then echo "pm=pnpm" >> "$GITHUB_OUTPUT"; echo "install=pnpm install --frozen-lockfile" >> "$GITHUB_OUTPUT"
           elif [ -f yarn.lock ];      then echo "pm=yarn" >> "$GITHUB_OUTPUT"; echo "install=yarn install --frozen-lockfile" >> "$GITHUB_OUTPUT"
           else                             echo "pm=npm"  >> "$GITHUB_OUTPUT"; echo "install=npm ci --no-audit --no-fund" >> "$GITHUB_OUTPUT"
